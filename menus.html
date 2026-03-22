@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Hae-Won | Menú</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#eef6f5;
+}
+
+/* HEADER */
+header{
+background:#00695c;
+color:white;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:15px 30px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 20px;
+font-weight:bold;
+}
+
+/* PRODUCTOS */
+.container{
+padding:30px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.card{
+background:white;
+border-radius:15px;
+padding:15px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+}
+
+/* BOTONES */
+button{
+background:#25d366;
+border:none;
+padding:10px;
+width:100%;
+border-radius:10px;
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+/* CARRITO */
+.cart{
+position:fixed;
+bottom:0;
+width:100%;
+background:white;
+padding:15px;
+box-shadow:0 -5px 10px rgba(0,0,0,0.2);
+}
+
+.send{
+background:#00695c;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h2>🍣 Hae-Won</h2>
+
+<nav>
+<a href="index.html">Inicio</a>
+<a href="menu.html">Menú</a>
+<a href="contacto.html">Contacto</a>
+</nav>
+
+</header>
+
+<div class="container">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092">
+<h3>Ramen</h3>
+<p>$15</p>
+<button onclick="add('Ramen',15)">Agregar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56">
+<h3>Sushi</h3>
+<p>$45</p>
+<button onclick="add('Sushi',45)">Agregar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1553621042-f6e147245754">
+<h3>Tempura</h3>
+<p>$30</p>
+<button onclick="add('Tempura',30)">Agregar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c">
+<h3>Poke Bowl</h3>
+<p>$35</p>
+<button onclick="add('Poke Bowl',35)">Agregar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1579584425555-c3ce17fd4351">
+<h3>Yakimeshi</h3>
+<p>$18</p>
+<button onclick="add('Yakimeshi',18)">Agregar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1582450871972-ab5ca641643d">
+<h3>Onigiri</h3>
+<p>$12</p>
+<button onclick="add('Onigiri',12)">Agregar</button>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1589302168068-964664d93dc0">
+<h3>Teriyaki</h3>
+<p>$40</p>
+<button onclick="add('Teriyaki',40)">Agregar</button>
+</div>
+
+</div>
+
+<!-- CARRITO -->
+
+<div class="cart">
+
+<h3>🛒 Pedido</h3>
+
+<div id="lista"></div>
+
+<p>Total: $<span id="total">0</span></p>
+
+<button class="send" onclick="enviar()">Enviar a WhatsApp</button>
+
+</div>
+
+<script>
+
+let pedido=[]
+let total=0
+
+function add(nombre,precio){
+pedido.push(nombre+" $"+precio)
+total+=precio
+
+document.getElementById("lista").innerHTML=pedido.join("<br>")
+document.getElementById("total").innerText=total
+}
+
+function enviar(){
+
+let texto="Hola quiero pedir:%0A%0A"
+
+pedido.forEach(p=>{
+texto+=p+"%0A"
+})
+
+texto+="%0ATotal: $"+total
+
+window.open("https://wa.me/529371313681?text="+texto)
+
+}
+
+</script>
+
+</body>
+</html>
